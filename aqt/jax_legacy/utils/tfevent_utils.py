@@ -51,7 +51,7 @@ def _sort_and_deduplicate_entries(event_series: EventSeries) -> EventSeries:
     lists in EventSeries dataclass instance.
   """
   # Sort lists first by step, then by wall time
-  sort_indices = onp.lexsort((event_series.wall_times, event_series.steps))  # pyrefly: ignore[bad-argument-type]
+  sort_indices = onp.lexsort((event_series.wall_times, event_series.steps))  # pyrefly: ignore[bad-argument-type, no-matching-overload]
   event_series.steps = event_series.steps[sort_indices]
   event_series.wall_times = event_series.wall_times[sort_indices]  # pyrefly: ignore[unsupported-operation]
   event_series.values = event_series.values[sort_indices]

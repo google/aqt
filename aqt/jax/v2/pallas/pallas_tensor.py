@@ -52,7 +52,7 @@ class TransposedTensor(Generic[T]):
   @_called_within_pallas_kernel
   def untransposed(self):
     return transpose(  # pyrefly: ignore[not-callable]
-        self.transposed_tensor[...], list(np.argsort(self.permute_axes))  # pyrefly: ignore[unsupported-operation]
+        self.transposed_tensor[...], list(np.argsort(self.permute_axes))  # pyrefly: ignore[bad-argument-type, unsupported-operation]
     )
 
 
